@@ -24,13 +24,13 @@ jobs:
         run: git submodule update --remote upstream/google.aip.dev
 
       - name: Setup mise
-        uses: jdx/mise-action@v4.0.1
+        uses: jdx/mise-action@v5.6.0
 
       - name: Run sync-en
         run: go run scripts/sync-en.go
 
       - name: Create PR
-        uses: peter-evans/create-pull-request@v8.1.1
+        uses: peter-evans/create-pull-request@v8.1.3
         id: cpr
         with:
           title: "chore: sync english content from upstream"
@@ -44,7 +44,7 @@ jobs:
 
       - name: Run opencode for translation
         if: steps.cpr.outputs.pull-request-number
-        uses: anomalyco/opencode/github@v1.14.41
+        uses: anomalyco/opencode/github@v1.19.6
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

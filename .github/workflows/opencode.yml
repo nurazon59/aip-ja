@@ -27,10 +27,10 @@ jobs:
           persist-credentials: false
 
       - name: Setup mise
-        uses: jdx/mise-action@v4.0.1
+        uses: jdx/mise-action@v5.6.0
 
       - name: Run opencode
-        uses: anomalyco/opencode/github@v1.14.41
+        uses: anomalyco/opencode/github@v1.19.6
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         with:
